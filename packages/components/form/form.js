@@ -1,6 +1,6 @@
 import { html } from "@lightstart/light/html";
 import T from "@lightstart/light/types";
-import { getFormFieldRenderer, renderFormControl, drawsOwnLabel, controlTagsOf, pathKey } from "./field-renderers.js";
+import { getFormFieldRenderer, renderFormControl, drawsOwnLabel, drawsOwnError, controlTagsOf, pathKey } from "./field-renderers.js";
 import { setPath } from "./path.js";
 import { defineComponent } from "@lightstart/light";
 import { lcText } from "../utils/text.js";
@@ -556,13 +556,14 @@ export default defineComponent({
           const value = formData[original.name];
           const field = { ...this._withOptions(original, value), errors };
           const error = errors[pathKey(field.name)];
+          const ownsError = !this.typeHandlers[field.type]?.render && drawsOwnError(field);
           const hint = field.help || field.description;
           return html`
             <div class="form-field ${field.class || ""} ${error ? "has-error" : ""}">
               ${field.label && !drawsOwnLabel(field) ? html`<lc-label text=${field.label} ?required=${field.required}></lc-label>` : ""}
-              ${this.renderField(field, value)}
+              ${this.renderField(ownsError ? { ...field, errorMessage: error ?? "" } : field, value)}
               ${hint ? html`<small class="form-hint">${hint}</small>` : ""}
-              ${error ? html`<span class="form-error" role="alert">${error}</span>` : ""}
+              ${error && !ownsError ? html`<span class="form-error" role="alert">${error}</span>` : ""}
             </div>
           `;
         })}
