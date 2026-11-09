@@ -52,6 +52,9 @@ const errors = (el) => {
   return seen;
 };
 
+/** @param {Element} el @param {string} selector */
+const texts = (el, selector) => [...el.querySelectorAll(selector)].map((node) => node.textContent?.replace(/\s+/g, " ").trim());
+
 describe("@lightstart/light - lc-file-upload", () => {
   before(() => {
     if (!customElements.get("lc-file-upload")) View.define("lc-file-upload", fileUploadDef);
@@ -107,5 +110,17 @@ describe("@lightstart/light - lc-file-upload", () => {
     await drop(el, [["a.bin", "application/octet-stream"]]);
     assert.deepEqual(el.files.map((file) => file.name), ["a.bin"]);
     assert.equal(el.error, "");
+  });
+
+  it("draws the locale words, and no longer prints accept as the hint", async () => {
+    const el = await mount({ accept: "image/*", "max-size": "5242880" });
+    assert.deepEqual(texts(el, ".file-dropzone-text"), ["Click to upload or drag and drop"]);
+    assert.deepEqual(texts(el, ".file-dropzone-hint"), ["Max size: 5.0 MB"]);
+  });
+
+  it("names each file's remove button by the file", async () => {
+    const el = await mount({ multiple: "" });
+    await drop(el, [["a.txt", "text/plain"], ["b.txt", "text/plain"]]);
+    assert.deepEqual([...el.querySelectorAll(".file-remove")].map((button) => button.getAttribute("aria-label")), ["Remove a.txt", "Remove b.txt"]);
   });
 });

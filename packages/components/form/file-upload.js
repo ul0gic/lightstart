@@ -147,14 +147,14 @@ export default defineComponent({
     this.error = "";
 
     if (!this.multiple && files.length > 1) {
-      this.error = "Only one file is allowed";
+      this.error = lcText("lc-file-upload", "oneFile");
       this.$emit("error", { error: this.error });
       return;
     }
 
     const refused = files.find((file) => !accepts(file, this.accept));
     if (refused) {
-      this.error = `File ${refused.name} is not an accepted type`;
+      this.error = lcText("lc-file-upload", "notAccepted", { name: refused.name });
       this.$emit("error", { error: this.error });
       return;
     }
@@ -163,7 +163,7 @@ export default defineComponent({
     if (maxSize) {
       const oversized = files.find((f) => f.size > maxSize);
       if (oversized) {
-        this.error = `File ${oversized.name} exceeds maximum size of ${formatBytes(maxSize)}`;
+        this.error = lcText("lc-file-upload", "tooLarge", { name: oversized.name, size: formatBytes(maxSize) });
         this.$emit("error", { error: this.error });
         return;
       }
@@ -250,8 +250,7 @@ export default defineComponent({
             <p class="file-dropzone-text">
               <strong>${lcText("lc-file-upload", "click")}</strong> ${lcText("lc-file-upload", "drag")}
             </p>
-            ${this.accept ? html`<p class="file-dropzone-hint">${this.accept}</p>` : ""}
-            ${this.maxSize ? html`<p class="file-dropzone-hint">Max size: ${formatBytes(this.maxSize)}</p>` : ""}
+            ${this.maxSize ? html`<p class="file-dropzone-hint">${lcText("lc-file-upload", "maxSize", { size: formatBytes(this.maxSize) })}</p>` : ""}
           </div>
         </label>
 
@@ -280,6 +279,7 @@ export default defineComponent({
               <button
                 type="button"
                 class="file-remove"
+                aria-label=${lcText("lc-file-upload", "remove", { name })}
                 @click=${() => this.removeFile(index)}
                 ?disabled=${this.disabled}
               >
