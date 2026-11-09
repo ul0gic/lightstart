@@ -163,6 +163,7 @@ const input = (/** @type {string} */ type, /** @type {string} */ placeholder = "
       inputmode=${field.inputmode || nothing}
       autocomplete=${field.autocomplete || nothing}
       autocapitalize=${field.autocapitalize || nothing}
+      hint=${field.help || field.description || nothing}
       error-message=${field.errorMessage || nothing}
       .min=${field.min ?? null}
       .max=${field.max ?? null}
