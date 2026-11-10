@@ -1211,6 +1211,20 @@ describe("lc-form: the gaps ordinary use finds", () => {
     assert.deepEqual([...list.querySelectorAll("[role=alert]")].map((message) => message.textContent?.trim()), ["Add at least two."]);
     assert.equal(messageOf(el, "title"), "Taken.");
   });
+
+  it("draws a field's error as an alert, so one a submit or setErrors brings is announced", async () => {
+    const el = await mount({
+      fields: [
+        { name: "kind", label: "Kind", type: "select", options: ["a", "b"] },
+        { name: "title", label: "Title", type: "text" },
+      ],
+    });
+    assert.equal(el.querySelector("[role=alert]"), null);
+    el.setErrors({ kind: "Pick one.", title: "Taken." });
+    await frame();
+    await tick();
+    assert.deepEqual([...el.querySelectorAll("[role=alert]")].map((message) => message.textContent?.trim()), ["Pick one.", "Taken."]);
+  });
 });
 
 describe("lc-form: a field's error", () => {
