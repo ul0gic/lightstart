@@ -120,7 +120,7 @@ const createController = (definition                         )                  
 
   const make = (adopt                                             , after                           )                          => {
     const defs = Object.fromEntries(Object.entries(properties)
-      .map(([key, prop]) => [key, { default: prop.defaultValue, pack: prop.pack, unpack: prop.unpack }]));
+      .map(([key, prop]) => [key, { default: prop.$type === "function" ? () => prop.defaultValue : prop.defaultValue, pack: prop.pack, unpack: prop.unpack }]));
     const store            = createStore(defs, { name, accessors: false });
 
     const teardowns = new Teardowns();
@@ -311,6 +311,9 @@ const createController = (definition                         )                  
 export function defineController(rawDefinition                  )                          {
   return createController(composeDefinition(rawDefinition));
 }
+
+/** Whether `value` is a handle `defineController` made: every member it declares is the app's, and light's own all begin with `$`. */
+export const isControllerHandle = (value         )          => typeof value === "object" && value !== null && handles.has(value                           );
 
 /**
  * Make each controller a sync target by its name: `sync: "<name>"` binds to

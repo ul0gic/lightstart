@@ -23,6 +23,8 @@ export declare class View extends ViewCore {
     $defined: boolean;
     $slots: TSlotPart[];
     $projectQueued: boolean;
+    /** Register `tag` for `cls`, as the web's `View.register` does: the same as `define(tag, cls)`. */
+    static register(tag: string, cls: new () => View): void;
     constructor();
     get $node(): unknown;
     get $label(): string;

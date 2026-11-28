@@ -59,6 +59,8 @@ export declare function defineController<P extends Record<string, PropertyDeclar
     sync?: SyncBlock<P & MixinProps<M>>;
     mixins?: M;
 } & ThisType<PropsToThis<P & MixinProps<M>> & Omit<D, ControllerDefinitionKey> & MixinMembers<M, ControllerDefinitionKey> & ControllerInstance>): ControllerHandle<P & MixinProps<M>, D & MixinMembers<M, ControllerDefinitionKey>>;
+/** Whether `value` is a handle `defineController` made: every member it declares is the app's, and light's own all begin with `$`. */
+export declare const isControllerHandle: (value: unknown) => boolean;
 /**
  * Make each controller a sync target by its name: `sync: "<name>"` binds to
  * it, building it on the first binding, and after `dispose()` a later binding

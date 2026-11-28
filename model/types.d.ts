@@ -8,7 +8,7 @@ import type { Resource } from "../controller/types.js";
 /**
  * The keys of a schema that are not fields:
  * - `$hooks`: lifecycle callbacks
- * - `$adapter`: the adapter this model lives in
+ * - `$store`: the store this model lives in
  * - `$extension`: the extension that owns the model; the store routes it to the database named `ext:<id>`
  * - `$heavy`: fields an adapter leaves out of a list read; a `get` by `where`
  *   reads such a row again by its id, whole
@@ -21,7 +21,7 @@ import type { Resource } from "../controller/types.js";
  */
 export interface ModelSchemaDirectives {
     $hooks?: ModelHookSlots;
-    $adapter?: string;
+    $store?: string;
     $shadow?: string;
     $extension?: string;
     $heavy?: string[];
@@ -270,7 +270,7 @@ export interface StorageAdapter {
     insert(model: string, row: Row, opts?: WriteOptions): Promise<Row>;
     update(model: string, row: Row, opts?: WriteOptions): Promise<Row>;
     delete(model: string, id: string | number, opts?: WriteOptions): Promise<unknown>;
-    count(model: string, where?: WhereClause): Promise<number>;
+    count(model: string, where?: WhereClause, opts?: Pick<QueryOptions, "locale">): Promise<number>;
     close(): Promise<unknown>;
     insertMany?(model: string, rows: Row[], opts?: WriteOptions): Promise<Row[]>;
     /** Drop whatever the adapter caches for `model`, so the next read fetches again. */

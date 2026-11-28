@@ -6,6 +6,6 @@
  * the view plugin are their own entries (`/controller/storage`, `/document`,
  * `/url`, `/resource`, `/view`), loaded only by what imports them.
  */
-export { defineController, defineMixin, nameControllers } from "./define.js";
+export { defineController, defineMixin, isControllerHandle, nameControllers } from "./define.js";
 export { registerAdapter, registerSyncType, registerSyncBinder, getAdapter, pendingAdapterNames } from "./sync.js";
 export { configureControllers } from "./config.js";

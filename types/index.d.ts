@@ -7,6 +7,11 @@ export function isReactive(prop: {
 } | undefined): boolean;
 export function cloneDefault(prop: {
     defaultValue?: unknown;
+    $type?: unknown;
+} | undefined): unknown;
+export function startOf(prop: {
+    defaultValue?: unknown;
+    $type?: unknown;
 } | undefined): unknown;
 export default T;
 import type { TypeOptions } from "./types.js";
