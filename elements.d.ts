@@ -1,7 +1,7 @@
 /**
- * @lightstart/components: the element type of every tag in the loader
- * map, so `document.createElement("lc-input")` and `querySelector` answer it.
- * One row per entry of `bootstrapp.components.lc`, in its order.
+ * @lightstart/components: the element type of every tag in `tags.json`,
+ * so `document.createElement("lc-input")` and `querySelector` answer it.
+ * One row per tag, in its order, naming the tag's module.
  */
 import type { ComponentElement } from "@lightstart/light";
 export interface LightElements {
@@ -65,6 +65,7 @@ export interface LightElements {
     "lc-kanban": ComponentElement<typeof import("./display/kanban.js").default>;
     "lc-kbd": ComponentElement<typeof import("./display/kbd.js").default>;
     "lc-label": ComponentElement<typeof import("./form/label.js").default>;
+    "lc-language-switcher": ComponentElement<typeof import("./navigation/language-switcher.js").default>;
     "lc-line-chart": ComponentElement<typeof import("./display/line-chart.js").default>;
     "lc-link": ComponentElement<typeof import("./display/link.js").default>;
     "lc-link-preview": ComponentElement<typeof import("./display/link-preview.js").default>;
@@ -91,17 +92,19 @@ export interface LightElements {
     "lc-pricing-card": ComponentElement<typeof import("./page/pricing-card.js").default>;
     "lc-pricing-table": ComponentElement<typeof import("./page/pricing-table.js").default>;
     "lc-progress-bar": ComponentElement<typeof import("./feedback/progress-bar.js").default>;
-    "lc-pull-indicator": ComponentElement<typeof import("./feedback/pull-indicator.js").default>;
     "lc-prose": ComponentElement<typeof import("./layout/prose.js").default>;
+    "lc-pull-indicator": ComponentElement<typeof import("./feedback/pull-indicator.js").default>;
     "lc-radio": ComponentElement<typeof import("./form/radio.js").default>;
     "lc-radio-group": ComponentElement<typeof import("./form/radio-group.js").default>;
     "lc-rating": ComponentElement<typeof import("./form/rating.js").default>;
     "lc-ruler": ComponentElement<typeof import("./form/ruler.js").default>;
+    "lc-scrim": ComponentElement<typeof import("./overlay/scrim.js").default>;
     "lc-scroller": ComponentElement<typeof import("./app/scroller.js").default>;
     "lc-search": ComponentElement<typeof import("./form/search.js").default>;
     "lc-section": ComponentElement<typeof import("./layout/section.js").default>;
     "lc-segmented": ComponentElement<typeof import("./form/segmented.js").default>;
     "lc-select": ComponentElement<typeof import("./form/select.js").default>;
+    "lc-setting-row": ComponentElement<typeof import("./layout/setting-row.js").default>;
     "lc-showcase-section": ComponentElement<typeof import("./page/showcase-section.js").default>;
     "lc-sidebar": ComponentElement<typeof import("./navigation/sidebar.js").default>;
     "lc-sidebar-section": ComponentElement<typeof import("./navigation/sidebar-section.js").default>;

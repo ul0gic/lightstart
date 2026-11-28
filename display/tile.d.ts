@@ -20,9 +20,11 @@ declare const _default: Omit<{
         disabled: false;
         loading: false;
         interactive: false;
+        closable: false;
     };
     events: {
         select: import("@lightstart/light/types").DeclaredTypeDefinition<Record<string, unknown>, {}>;
+        close: import("@lightstart/light/types").DeclaredTypeDefinition<Record<string, unknown>, {}>;
     };
     connected(): void;
     firstUpdated(): void;
@@ -37,6 +39,8 @@ declare const _default: Omit<{
      * @param {Event} e
      */
     _activate(e: Event): void;
+    /** @param {Event} e */
+    _close(e: Event): void;
     render(): import("@lightstart/light/html").TemplateResult;
 }, "events"> & {
     props?: {
@@ -58,9 +62,11 @@ declare const _default: Omit<{
         disabled: false;
         loading: false;
         interactive: false;
+        closable: false;
     } | undefined;
     events?: {
         select: import("@lightstart/light/types").DeclaredTypeDefinition<Record<string, unknown>, {}>;
+        close: import("@lightstart/light/types").DeclaredTypeDefinition<Record<string, unknown>, {}>;
     } | undefined;
     mixins?: [] | undefined;
 };

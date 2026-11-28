@@ -371,6 +371,10 @@ declare const _default: {
         module: () => Promise<typeof import("./form/ruler.js")>;
         demo: () => Promise<any>;
     };
+    "lc-scrim": {
+        module: () => Promise<typeof import("./overlay/scrim.js")>;
+        demo: () => Promise<any>;
+    };
     "lc-scroller": {
         module: () => Promise<typeof import("./app/scroller.js")>;
         demo: () => Promise<any>;
@@ -389,6 +393,10 @@ declare const _default: {
     };
     "lc-select": {
         module: () => Promise<typeof import("./form/select.js")>;
+        demo: () => Promise<any>;
+    };
+    "lc-setting-row": {
+        module: () => Promise<typeof import("./layout/setting-row.js")>;
         demo: () => Promise<any>;
     };
     "lc-showcase-section": {

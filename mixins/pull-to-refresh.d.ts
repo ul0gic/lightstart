@@ -8,7 +8,7 @@ export function withPullToRefresh({ threshold, resistance, max, enabled, mouse, 
 }): {
     mixins: ({
         props: {
-            _drag: Prop<import("../types.js").DragState | null>;
+            _drag: import("../types.js").Prop<import("../types.js").DragState | null>;
             _dragRaf: import("@lightstart/light/types").DeclaredTypeDefinition<number, {
                 readonly reactive: false;
                 readonly defaultValue: 0;
@@ -17,7 +17,7 @@ export function withPullToRefresh({ threshold, resistance, max, enabled, mouse, 
         connected(): void;
     } & {
         props?: {
-            _drag: Prop<import("../types.js").DragState | null>;
+            _drag: import("../types.js").Prop<import("../types.js").DragState | null>;
             _dragRaf: import("@lightstart/light/types").DeclaredTypeDefinition<number, {
                 readonly reactive: false;
                 readonly defaultValue: 0;
@@ -73,4 +73,3 @@ export function withPullToRefresh({ threshold, resistance, max, enabled, mouse, 
     events?: {} | undefined;
 };
 export default withPullToRefresh;
-import type { Prop } from "../types.js";

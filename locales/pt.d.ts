@@ -19,6 +19,15 @@ declare const _default: {
     "lc-toc": {
         title: string;
     };
+    "lc-tabs": {
+        close: string;
+    };
+    "lc-tile": {
+        close: string;
+    };
+    "lc-media-card": {
+        close: string;
+    };
     "lc-clipboard": {
         copy: string;
         copied: string;
