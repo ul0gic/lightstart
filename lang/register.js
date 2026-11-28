@@ -4,6 +4,7 @@
  */
 import { grammarEntry } from "../grammar.js";
 import { addLanguage, Language } from "../registry.js";
+import { HlState, Token } from "../state.js";
 /** Register grammar `id` with `tokenize`; an entry with no matching grammar is ignored. */
 export const registerGrammar = (id, tokenize) => {
     const entry = grammarEntry(id);

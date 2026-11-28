@@ -1,3 +1,11 @@
+/**
+ * @file The languages the code column and the chat's code blocks color, as the languages plugin
+ * registers them: each with the file extensions and the fence names it answers to, and a tokenizer
+ * for one line (the state carried to the next). With none
+ * registered nothing is colored. The registry is the process's, so a plugin's languages are
+ * removed by its id when it stops.
+ */
+import { HlState, Token } from "./state.js";
 export class Language {
     id;
     /** Lower-case file extensions ("ts"). */

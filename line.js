@@ -5,7 +5,7 @@
  * use them without pulling in the others.
  */
 import { findLanguage } from "./registry.js";
-import { pushToken } from "./state.js";
+import { HlState, pushToken, Token } from "./state.js";
 import { Stream } from "./stream.js";
 /** A line through a token-at-a-time tokenizer (`step` answers the token type at the stream). */
 export const streamLine = (text, state, step) => {

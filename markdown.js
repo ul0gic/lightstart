@@ -8,7 +8,7 @@
  * line may look at the next one through `peek`.
  */
 import { languageForFence } from "./registry.js";
-import { FenceState, HlState, pushToken, TableState } from "./state.js";
+import { FenceState, HlState, pushToken, TableState, Token } from "./state.js";
 import { LineResult, MdBlock, MdLine, MdQuote, MdSpan, Range } from "./structure.js";
 export { LineResult, MdBlock, MdLine, MdQuote, MdSpan, Range } from "./structure.js";
 const FRONT = /^(---|\.\.\.)\s*$/;

@@ -6,7 +6,7 @@
  * left.
  */
 import { findLanguage, markdownStructureHook } from "./registry.js";
-import { HlState } from "./state.js";
+import { HlState, Token } from "./state.js";
 import { LineResult } from "./structure.js";
 export { HlState, Token } from "./state.js";
 export { addLanguage, Language, languageForFence, languageForPath } from "./registry.js";
