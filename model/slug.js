@@ -1,4 +1,4 @@
-                                                              
+                                                          
 
 /**
  * URL-friendly slug from arbitrary text: lowercase, ASCII-folded,
@@ -32,7 +32,7 @@ const probeCandidate = (takenSlugs             , base        )         => {
  * otherwise probes candidates sequentially.
  */
 export const generateUniqueSlug = async (
-  store                                                                             ,
+  store       ,
   model        ,
   field        ,
   value        ,

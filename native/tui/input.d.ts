@@ -1,7 +1,7 @@
 /**
  * @lightstart/light/native/tui/input: bytes from the terminal into key events.
  * CSI and SS3 sequences with modifiers, the kitty keyboard protocol's `u`
- * form, bracketed paste, SGR mouse reports, Alt as an ESC prefix, control
+ * form, bracketed paste, SGR mouse reports, focus reports, Alt as an ESC prefix, control
  * characters, and UTF-8 text split into graphemes.
  */
 import { KeyEvent, MouseEvent, WheelEvent } from "./events.js";
@@ -18,6 +18,8 @@ export declare class InputDecoder {
     deliver: (e: KeyEvent) => void;
     onMouse: ((e: MouseEvent) => void) | null;
     onWheel: ((e: WheelEvent) => void) | null;
+    /** The terminal's focus reports (mode 1004): `CSI I` as it gains the focus, `CSI O` as it loses it. */
+    onFocusReport: ((focused: boolean) => void) | null;
     dec: Utf8Decoder;
     buf: string;
     pasting: boolean;

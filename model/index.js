@@ -26,7 +26,7 @@ export {
                                                                                                                                             
 
 /** Brands a per-model api so a `sync:` binder can tell it from any other object. */
-export const MODEL_API = Symbol.for("bootstrapp.model.api");
+export const MODEL_API = Symbol.for("lightstart.model.api");
 
 export const isModelApi = (value         )                    =>
   (typeof value === "object" || typeof value === "function") && value !== null && Reflect.get(value                             , MODEL_API) === true;

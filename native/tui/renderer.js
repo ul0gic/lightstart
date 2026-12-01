@@ -9,7 +9,7 @@
  * the same element clicks it, the wheel scrolls the nearest scrolling box
  * under the pointer.
  */
-import { CLEAR, CURSOR_HIDE, CURSOR_SHOW, cup } from "./ansi.js";
+import { CLEAR, CURSOR_HIDE, CURSOR_SHOW, FOCUS_ON, MOUSE_ON, PASTE_ON, cup } from "./ansi.js";
 import { FocusEvent, KeyEvent, MouseEvent, WheelEvent } from "./events.js";
 import { editorHandleKey } from "./editor.js";
 import { focusStates, focusables, hitTestLayers, isFocusable, nextFocusable, scrollBoxOf } from "./focus.js";
@@ -38,6 +38,7 @@ export class Renderer {
   lastFrameMs        ;
   lastOutBytes        ;
   onKey                                   ;
+  inputFilter                                                   ;
 
   constructor(term          , root       ) {
     this.term = term;
@@ -51,13 +52,23 @@ export class Renderer {
     this.decoder = new InputDecoder((e) => this.dispatchKey(e));
     this.decoder.onMouse = (e) => this.dispatchMouse(e);
     this.decoder.onWheel = (e) => this.dispatchWheel(e);
+    this.decoder.onFocusReport = (focused) => this.term.reportFocus(focused);
     this.cursorShown = false;
     this.stopped = false;
     this.frameCount = 0;
     this.lastFrameMs = 0;
     this.lastOutBytes = 0;
     this.onKey = null;
-    term.onInput((chunk) => this.decoder.push(chunk));
+    this.inputFilter = null;
+    term.onInput((chunk) => {
+      const filter = this.inputFilter;
+      if (filter === null) {
+        this.decoder.push(chunk);
+        return;
+      }
+      const kept = filter(chunk);
+      if (kept !== null && kept.length > 0) this.decoder.push(kept);
+    });
     term.onResize(() => this.resize());
     frames.onFlush(() => this.frame(), FLUSH_RENDER);
   }
@@ -76,7 +87,7 @@ export class Renderer {
     this.term.readSize();
     this.front = new Screen(this.term.cols, this.term.rows);
     this.back = new Screen(this.term.cols, this.term.rows);
-    this.term.write(CLEAR);
+    this.term.write(PASTE_ON + MOUSE_ON + FOCUS_ON + CLEAR);
     frames.request();
   }
 

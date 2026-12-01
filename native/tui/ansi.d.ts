@@ -9,6 +9,8 @@ export declare const PASTE_ON: string;
 export declare const PASTE_OFF: string;
 export declare const MOUSE_ON: string;
 export declare const MOUSE_OFF: string;
+export declare const FOCUS_ON: string;
+export declare const FOCUS_OFF: string;
 export declare const SYNC_START: string;
 export declare const SYNC_END: string;
 export declare const CLEAR: string;

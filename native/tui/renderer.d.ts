@@ -19,6 +19,7 @@ export declare class Renderer {
     lastFrameMs: number;
     lastOutBytes: number;
     onKey: ((e: KeyEvent) => boolean) | null;
+    inputFilter: ((chunk: Uint8Array) => Uint8Array | null) | null;
     constructor(term: Terminal, root: TRoot);
     start(): void;
     stop(): void;
