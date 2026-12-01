@@ -17,10 +17,18 @@
  */
 
 import { html as defaultHtml, nothing } from "@lightstart/light/html";
-import { getPath, pathKey } from "./path.js";
+import { getPath, parsePath } from "./path.js";
 import { lcText } from "../utils/text.js";
 
 /** @import { FormField, FormFieldRenderer, Renderable } from "../types.js" */
+
+/**
+ * A path in one spelling, so `links[0].url` and `links.0.url` are the same
+ * key: what an error addressed to a field is looked up by.
+ * @param {string} path
+ * @returns {string}
+ */
+export const pathKey = (path) => parsePath(path).join(".");
 
 /** @type {Map<string, FormFieldRenderer>} */
 const renderers = new Map();
@@ -299,20 +307,23 @@ registerFormFieldRenderer("json", (field, value, onChange, html) => html`
   ></lc-textarea>
 `);
 
-/**
- * @param {FormField} parent
- * @param {FormField} child
- * @param {unknown} value
- * @param {(next: unknown) => void} onChange
- * @param {Parameters<FormFieldRenderer>[3]} html
- */
-const nestedControl = (parent, child, value, onChange, html) => {
-  const errors = parent.errors ?? {};
+const nestedControl = (
+  /** @type {FormField} */ parent,
+  /** @type {FormField} */ child,
+  /** @type {unknown} */ value,
+  /** @type {(next: unknown) => void} */ onChange,
+  /** @type {typeof defaultHtml} */ html,
+) => {
+  const errors = /** @type {Record<string, string>} */ (parent.errors ?? {});
   const error = errors[pathKey(child.name)];
   const field = { ...child, errors };
   if (!error) return renderFormControl(field, value, onChange, html);
-  if (drawsOwnError(child)) return renderFormControl({ ...field, errorMessage: error }, value, onChange, html);
-  return html`${renderFormControl(field, value, onChange, html)}<span class="form-error" role="alert">${error}</span>`;
+  return html`
+    <div class="form-field has-error">
+      ${renderFormControl(field, value, onChange, html)}
+      <span class="form-error" role="alert">${error}</span>
+    </div>
+  `;
 };
 
 registerFormFieldRenderer("object", (field, value, onChange, html) => {
@@ -356,10 +367,9 @@ registerFormFieldRenderer("array", (field, value, onChange, html) => {
     onChange(next);
   };
   const full = field.max != null && items.length >= Number(field.max);
+  const emptyLabel = field.emptyLabel ?? lcText("lc-field", "nothingYet");
   const rowName = (/** @type {string} */ key, /** @type {number} */ index) =>
     lcText("lc-field", key, { label: field.label || lcText("lc-field", "item"), position: index + 1 });
-
-  const emptyLabel = field.emptyLabel ?? lcText("lc-field", "nothingYet");
 
   return html`
     <fieldset class="lc-form-list">

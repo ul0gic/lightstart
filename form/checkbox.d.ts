@@ -6,6 +6,8 @@ declare const _default: Omit<{
             id: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
             value: import("../types").Prop<import("../types").Renderable>;
             placeholder: string;
+            autocomplete: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
+            autocapitalize: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
             disabled: false;
             readonly: false;
             required: false;
@@ -41,6 +43,8 @@ declare const _default: Omit<{
             id: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
             value: import("../types").Prop<import("../types").Renderable>;
             placeholder: string;
+            autocomplete: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
+            autocapitalize: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
             disabled: false;
             readonly: false;
             required: false;
@@ -112,6 +116,8 @@ declare const _default: Omit<{
             id: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
             value: import("../types").Prop<import("../types").Renderable>;
             placeholder: string;
+            autocomplete: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
+            autocapitalize: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
             disabled: false;
             readonly: false;
             required: false;
@@ -147,6 +153,8 @@ declare const _default: Omit<{
             id: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
             value: import("../types").Prop<import("../types").Renderable>;
             placeholder: string;
+            autocomplete: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
+            autocapitalize: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
             disabled: false;
             readonly: false;
             required: false;

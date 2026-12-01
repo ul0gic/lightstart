@@ -1,3 +1,4 @@
+export function pathKey(path: string): string;
 export function registerFormFieldRenderer(type: string, render: FormFieldRenderer): void;
 export function getFormFieldRenderer(type: string): FormFieldRenderer | undefined;
 export function formFieldTypes(): string[];

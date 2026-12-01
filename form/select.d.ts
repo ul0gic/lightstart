@@ -6,6 +6,8 @@ declare const _default: Omit<{
             id: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
             value: Prop<Renderable>;
             placeholder: string;
+            autocomplete: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
+            autocapitalize: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
             disabled: false;
             readonly: false;
             required: false;
@@ -41,6 +43,8 @@ declare const _default: Omit<{
             id: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
             value: Prop<Renderable>;
             placeholder: string;
+            autocomplete: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
+            autocapitalize: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
             disabled: false;
             readonly: false;
             required: false;
@@ -98,8 +102,6 @@ declare const _default: Omit<{
     connected(): void;
     /** @param {FocusEvent} e */
     _onFocusOut(e: FocusEvent): void;
-    _openList(): void;
-    _closeList(): void;
     /**
      * The current value as the list it is when `multiple`, so every read has
      * one shape whichever mode the element is in.
@@ -119,6 +121,8 @@ declare const _default: Omit<{
     updated({ changedProps }: {
         changedProps: Map<string, unknown>;
     }): void;
+    _openList(): void;
+    _closeList(): void;
     onClickOutside(): void;
     /** @returns {string} */
     readonly selectId: string;
@@ -196,6 +200,8 @@ declare const _default: Omit<{
             id: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
             value: Prop<Renderable>;
             placeholder: string;
+            autocomplete: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
+            autocapitalize: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
             disabled: false;
             readonly: false;
             required: false;
@@ -231,6 +237,8 @@ declare const _default: Omit<{
             id: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
             value: Prop<Renderable>;
             placeholder: string;
+            autocomplete: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
+            autocapitalize: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
             disabled: false;
             readonly: false;
             required: false;

@@ -1,7 +1,7 @@
 import { html } from "@lightstart/light/html";
 import T from "@lightstart/light/types";
-import { getFormFieldRenderer, renderFormControl, drawsOwnLabel, drawsOwnError, controlTagsOf } from "./field-renderers.js";
-import { pathKey, setPath } from "./path.js";
+import { getFormFieldRenderer, renderFormControl, drawsOwnLabel, drawsOwnError, controlTagsOf, pathKey } from "./field-renderers.js";
+import { setPath } from "./path.js";
 import { defineComponent } from "@lightstart/light";
 import { lcText } from "../utils/text.js";
 import { defineOnDemand } from "../utils/on-demand.js";
@@ -108,11 +108,6 @@ export default defineComponent({
     if (changedProps.has("fields")) void this._syncControls();
   },
 
-  /**
-   * Define every control tag the current fields will draw, and hold the fields
-   * back until they exist. A page without a definer, or a tag already defined,
-   * answers null and the form draws as it always has.
-   */
   async _syncControls() {
     const load = ++this._controlLoad;
     const waiting = defineOnDemand([...controlTagsOf(this.fields || [])]);
@@ -127,7 +122,6 @@ export default defineComponent({
       this._pendingControls = true;
       this.$requestUpdate();
     }
-    // A control that fails to load is drawn as a plain element rather than holding the fields back for good.
     await waiting.catch(() => {});
     if (this._controlLoad !== load) return;
     this._pendingControls = false;
@@ -561,14 +555,14 @@ export default defineComponent({
       <form ?novalidate=${this.novalidate} @submit=${this._handleSubmit}>
         ${this._pendingControls ? "" : this.visibleFields().map((original) => {
           const value = formData[original.name];
-          const field = this._withOptions(original, value);
+          const field = { ...this._withOptions(original, value), errors };
           const error = errors[pathKey(field.name)];
           const ownsError = !this.typeHandlers[field.type]?.render && drawsOwnError(field);
           const hint = field.help || field.description;
           return html`
             <div class="form-field ${field.class || ""} ${error ? "has-error" : ""}">
               ${field.label && !drawsOwnLabel(field) ? html`<lc-label text=${field.label} ?required=${field.required}></lc-label>` : ""}
-              ${this.renderField(ownsError ? { ...field, errors, errorMessage: error ?? "" } : { ...field, errors }, value)}
+              ${this.renderField(ownsError ? { ...field, errorMessage: error ?? "" } : field, value)}
               ${hint && !ownsError ? html`<small class="form-hint">${hint}</small>` : ""}
               ${error && !ownsError ? html`<span class="form-error" role="alert">${error}</span>` : ""}
             </div>

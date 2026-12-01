@@ -47,11 +47,7 @@ export default defineComponent({
       this.removeAttribute("tabindex");
     }
   },
-  /**
-   * The host is the button, so a click anywhere on the tile and a key on the
-   * focused host both land here. A control inside the tile keeps its own.
-   * @param {Event} e
-   */
+  /** @param {Event} e */
   _activate(e) {
     if (!this.interactive || this.disabled) return;
     const control = e.target instanceof Element ? e.target.closest("button, a, input, textarea, select") : null;

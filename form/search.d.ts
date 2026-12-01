@@ -64,7 +64,6 @@ declare const _default: Omit<{
     };
     connected(): void;
     firstUpdated(): void;
-    _typed(): string;
     _shown(): SearchDoc[];
     _grouped(): {
         group: string;

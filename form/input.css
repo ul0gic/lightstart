@@ -212,7 +212,6 @@
 
   &[w-full],
   &[wfull],
-  &[fullwidth],
   &[full-width] {
     width: 100%;
     display: block;

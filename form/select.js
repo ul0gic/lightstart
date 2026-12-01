@@ -37,18 +37,8 @@ export default defineComponent({
   /** @param {FocusEvent} e */
   _onFocusOut(e) {
     if (!this.open || this.contains(/** @type {Node | null} */ (e.relatedTarget))) return;
-    this._closeList();
-  },
-
-  _openList() {
-    this.open = true;
-    this.search = "";
-  },
-
-  _closeList() {
     this.open = false;
     this.search = "";
-    this.highlightIndex = -1;
   },
 
   /**
@@ -84,6 +74,17 @@ export default defineComponent({
     if (changedProps.has("open")) /** @type {HTMLElement | null} */ (this.querySelector(".select-dropdown"))?.scrollIntoView?.({ block: "nearest" });
     if (changedProps.has("open") || changedProps.has("highlightIndex") || changedProps.has("search"))
       /** @type {HTMLElement | null} */ (this.querySelector(".select-dropdown .highlighted"))?.scrollIntoView?.({ block: "nearest" });
+  },
+
+  _openList() {
+    this.open = true;
+    this.search = "";
+  },
+
+  _closeList() {
+    this.open = false;
+    this.search = "";
+    this.highlightIndex = -1;
   },
 
   onClickOutside() {
@@ -215,9 +216,7 @@ export default defineComponent({
     ) {
       e.preventDefault();
       this._selectOption(filtered[this.highlightIndex]);
-    } else if (e.key === "Escape")
-      this._closeList();
-
+    } else if (e.key === "Escape") this._closeList();
   },
 
   /** @param {SelectOption} option */
@@ -260,9 +259,8 @@ export default defineComponent({
   _toggleDropdown(e) {
     e.preventDefault();
     e.stopPropagation();
-    if (this.open)
-      this._closeList();
-     else {
+    if (this.open) this._closeList();
+    else {
       this._openList();
       const input = /** @type {HTMLElement | null} */ (this.querySelector(".select-search-input"));
       if (input) input.focus();
@@ -418,7 +416,7 @@ export default defineComponent({
             @change=${this._onChange.bind(this)}
           >
             ${
-              placeholder && !this.multiple && !value && !options.some((option) => (option.value ?? option) === "")
+              placeholder && !this.multiple && !value && !options.some((option) => String(this._getValue(option)) === "")
                 ? html`<option value="" disabled selected hidden>
                   ${placeholder}
                 </option>`
@@ -461,8 +459,7 @@ export default defineComponent({
  *
  * A field you type into is an ARIA combobox and its list a listbox of options,
  * the highlighted one followed by `aria-activedescendant` while focus stays in
- * the field; the list closes when focus leaves the component. On a closed list
- * an arrow key opens it and chooses nothing, and Enter is left to the form.
+ * the field; the list closes when focus leaves the component.
  *
  * @example Basic Select
  * ```html

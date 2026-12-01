@@ -126,7 +126,7 @@ bundler can split the catalogue into chunks it loads on demand.
 | `required` | Refused on submit, with the reason drawn beside the field |
 | `help` / `description` | A hint under the control |
 | `visibleIf` | A field name that has to be truthy, or a predicate over the values. A hidden field is not collected either |
-| `min` / `max` / `step`, `disabled`, `readonly`, `placeholder`, `rows`, `inputmode`, `autocomplete`, `autocapitalize` | Forwarded to the control; on a `multi-select`, `max` is the most it takes |
+| `min` / `max` / `step`, `disabled`, `readonly`, `placeholder`, `rows` | Forwarded to the control; on a `multi-select`, `max` is the most it takes |
 | `searchable` | A `select` typed into to find its option. A `multi-select` always is, and draws what is picked as tags with an x |
 | `prefix` | Text drawn inside a text field before what is typed and never part of the value, like the `@` of a handle |
 | `options`, or `loadOptions` + `dependsOn` | A select's choices, constant or fetched and reloaded when what they follow changes; an option's `leading` (a flag, an emoji) is drawn before its label |
@@ -136,8 +136,6 @@ bundler can split the catalogue into chunks it loads on demand.
 `layout="stacked"` gives each field its own row; the default pairs them two to a row above 640px.
 
 `novalidate` leaves validation to the caller: the browser's own checks and the form's `required` refusals are skipped, the submit goes through, and `setErrors()` draws what the caller finds.
-
-An error is addressed by its field's name, and a name is a path: `setErrors({ "links[0].url": "Not an address" })`, or the same path spelled `links.0.url`, draws the message at that row's control, in a list or a group at any depth.
 
 An error is drawn with `role="alert"`, by the form or by the control that owns it, so one that a submit or `setErrors()` brings is announced.
 
@@ -167,7 +165,7 @@ import { lcText } from "../utils/text.js";
 html`<div class="chart-empty">${lcText("lc-chart", "noData")}</div>`
 ```
 
-`bootstrapp.locales: true` in this package's `package.json` is read by the website's build, for now. Without a translator `lcText` answers the English in `locales/en.js`, interpolation included, so that file is both the contribution and the default. A component outside this package hands its own words in as the fourth argument.
+`light.locales: true` in this package's `package.json` tells light to merge this package's `locales/` into the app's words. Without a translator `lcText` answers the English in `locales/en.js`, interpolation included, so that file is both the contribution and the default. A component outside this package hands its own words in as the fourth argument.
 
 A component that takes copy as a prop (`loadmoreText`, `confirmText`, `nextLabel`, the auth form's labels) defaults it to empty and falls through to the locale file. Set the prop and it wins: it is the caller's word for this one instance, the locale file is the language everywhere else.
 

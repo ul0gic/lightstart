@@ -10,7 +10,7 @@ const IMAGE_URL = /\.(png|jpe?g|gif|webp|avif|svg)(\?|#|$)/i;
 /**
  * Whether a file passes an `accept` list as the picker reads one: `.ext` by the
  * end of its name, `type/*` by its MIME major type, anything else as its exact
- * MIME type. The picker's "All files" lets anything through, and a drop never asks.
+ * MIME type. A picker's "All files" lets anything through, and a drop never asks.
  * @param {File} file
  * @param {string | null} accept
  */
@@ -152,7 +152,7 @@ export default defineComponent({
       return;
     }
 
-    const refused = files.find((f) => !accepts(f, this.accept));
+    const refused = files.find((file) => !accepts(file, this.accept));
     if (refused) {
       this.error = lcText("lc-file-upload", "notAccepted", { name: refused.name });
       this.$emit("error", { error: this.error });

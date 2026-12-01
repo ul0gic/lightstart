@@ -267,6 +267,10 @@ declare const _default: {
         module: () => Promise<typeof import("./display/list-row.js")>;
         demo: () => Promise<any>;
     };
+    "lc-live-tile": {
+        module: () => Promise<typeof import("./display/live-tile.js")>;
+        demo: () => Promise<any>;
+    };
     "lc-markdown": {
         module: () => Promise<typeof import("./display/markdown.js")>;
         demo: () => Promise<any>;
@@ -493,6 +497,10 @@ declare const _default: {
     };
     "lc-tile": {
         module: () => Promise<typeof import("./display/tile.js")>;
+        demo: () => Promise<any>;
+    };
+    "lc-tile-grid": {
+        module: () => Promise<typeof import("./layout/tile-grid.js")>;
         demo: () => Promise<any>;
     };
     "lc-time": {

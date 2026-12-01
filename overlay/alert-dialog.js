@@ -153,7 +153,8 @@ export default defineComponent({
                 `
                 : ""
             }
-            <button type="button"
+            <button
+              type="button"
               class="alert-dialog-button confirm ${this.confirmVariant === "danger" ? "danger" : ""}"
               ?autofocus=${!this.showCancel}
               @click=${this.confirm}

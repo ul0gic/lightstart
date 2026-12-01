@@ -11,8 +11,6 @@ export default defineComponent({
     cols: 50,
     maxlength: T.number({ defaultValue: null }),
     minlength: T.number({ defaultValue: null }),
-    autocomplete: T.string(),
-    autocapitalize: T.string(),
     resize: T.string({
       defaultValue: "vertical",
       enum: ["none", "both", "horizontal", "vertical"],

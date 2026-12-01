@@ -47,11 +47,6 @@ declare const _default: Omit<{
     updated({ changedProps }?: {
         changedProps: Map<string, unknown>;
     }): void;
-    /**
-     * Define every control tag the current fields will draw, and hold the fields
-     * back until they exist. A page without a definer, or a tag already defined,
-     * answers null and the form draws as it always has.
-     */
     _syncControls(): Promise<void>;
     /**
      * A native control the platform refused. It fires one `invalid` per failing

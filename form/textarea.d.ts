@@ -6,6 +6,8 @@ declare const _default: Omit<{
             id: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
             value: import("../types").Prop<import("../types").Renderable>;
             placeholder: string;
+            autocomplete: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
+            autocapitalize: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
             disabled: false;
             readonly: false;
             required: false;
@@ -41,6 +43,8 @@ declare const _default: Omit<{
             id: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
             value: import("../types").Prop<import("../types").Renderable>;
             placeholder: string;
+            autocomplete: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
+            autocapitalize: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
             disabled: false;
             readonly: false;
             required: false;
@@ -78,8 +82,6 @@ declare const _default: Omit<{
         minlength: import("@lightstart/light/types").DeclaredTypeDefinition<number, {
             readonly defaultValue: null;
         }>;
-        autocomplete: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
-        autocapitalize: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
         resize: import("@lightstart/light/types").DeclaredTypeDefinition<string, {
             readonly defaultValue: "vertical";
             readonly enum: readonly ["none", "both", "horizontal", "vertical"];
@@ -101,8 +103,6 @@ declare const _default: Omit<{
         minlength: import("@lightstart/light/types").DeclaredTypeDefinition<number, {
             readonly defaultValue: null;
         }>;
-        autocomplete: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
-        autocapitalize: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
         resize: import("@lightstart/light/types").DeclaredTypeDefinition<string, {
             readonly defaultValue: "vertical";
             readonly enum: readonly ["none", "both", "horizontal", "vertical"];
@@ -116,6 +116,8 @@ declare const _default: Omit<{
             id: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
             value: import("../types").Prop<import("../types").Renderable>;
             placeholder: string;
+            autocomplete: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
+            autocapitalize: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
             disabled: false;
             readonly: false;
             required: false;
@@ -151,6 +153,8 @@ declare const _default: Omit<{
             id: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
             value: import("../types").Prop<import("../types").Renderable>;
             placeholder: string;
+            autocomplete: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
+            autocapitalize: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
             disabled: false;
             readonly: false;
             required: false;

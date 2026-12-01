@@ -31,8 +31,7 @@ declare const _default: {
     "lc-clipboard": {
         copy: string;
         copied: string;
-        field: string;
-        manual: string;
+        failed: string;
     };
     "lc-code-block": {
         showAll: string;

@@ -760,7 +760,7 @@
     ],
     "loads": [],
     "doc": {
-      "description": "",
+      "description": "Clipboard Component",
       "parts": [],
       "slots": []
     }
@@ -1430,6 +1430,36 @@
       "description": "List Row Component",
       "parts": [],
       "slots": []
+    }
+  },
+  "lc-live-tile": {
+    "module": "display/live-tile.js",
+    "style": "display/live-tile.css",
+    "extends": null,
+    "uses": [],
+    "loads": [],
+    "doc": {
+      "description": "Live Tile Component",
+      "parts": [
+        {
+          "name": "lc-live-tile-front",
+          "description": "The face shown first, holding the children"
+        },
+        {
+          "name": "lc-live-tile-back",
+          "description": "The other side, holding the back slot"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "description": "The front"
+        },
+        {
+          "name": "back",
+          "description": "The back"
+        }
+      ]
     }
   },
   "lc-markdown": {
@@ -2473,6 +2503,32 @@
       "description": "Tile Component",
       "parts": [],
       "slots": []
+    }
+  },
+  "lc-tile-grid": {
+    "module": "layout/tile-grid.js",
+    "style": "layout/tile-grid.css",
+    "extends": null,
+    "uses": [],
+    "loads": [],
+    "doc": {
+      "description": "Tile Grid Component",
+      "parts": [
+        {
+          "name": "lc-tile-grid-container",
+          "description": "The grid holding the tiles and the dock"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "description": "The tiles"
+        },
+        {
+          "name": "dock",
+          "description": "What spans the last rows: a search field, a row of actions"
+        }
+      ]
     }
   },
   "lc-time": {

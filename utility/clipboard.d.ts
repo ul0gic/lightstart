@@ -6,6 +6,7 @@ declare const _default: Omit<{
         text: string;
         label: string;
         copiedLabel: string;
+        failedLabel: string;
         iconOnly: import("@lightstart/light/types").DeclaredTypeDefinition<boolean, import("@lightstart/light/types").TypeOptionsOrDefault>;
         size: import("@lightstart/light/types").DeclaredTypeDefinition<string, {
             readonly defaultValue: "sm";
@@ -13,10 +14,7 @@ declare const _default: Omit<{
         }>;
         timeout: number;
         copied: import("@lightstart/light/types").DeclaredTypeDefinition<boolean, import("@lightstart/light/types").TypeOptionsOrDefault>;
-        _manual: import("@lightstart/light/types").DeclaredTypeDefinition<boolean, {
-            readonly attribute: false;
-            readonly defaultValue: false;
-        }>;
+        failed: import("@lightstart/light/types").DeclaredTypeDefinition<boolean, import("@lightstart/light/types").TypeOptionsOrDefault>;
         _timer: import("@lightstart/light/types").DeclaredTypeDefinition<number, {
             readonly defaultValue: 0;
             readonly reactive: false;
@@ -24,18 +22,11 @@ declare const _default: Omit<{
     };
     events: {
         copy: import("@lightstart/light/types").DeclaredTypeDefinition<Record<string, unknown>, import("@lightstart/light/types").TypeOptionsOrDefault>;
+        error: import("@lightstart/light/types").DeclaredTypeDefinition<Record<string, unknown>, import("@lightstart/light/types").TypeOptionsOrDefault>;
     };
     _copy(): Promise<void>;
-    _copied(): void;
-    /** @param {{ changedProps: Map<string, unknown> }} arg */
-    updated({ changedProps }: {
-        changedProps: Map<string, unknown>;
-    }): void;
-    /** @param {KeyboardEvent} e */
-    _fieldKeydown(e: KeyboardEvent): void;
-    /** @param {ClipboardEvent} e */
-    _fieldCopy(e: ClipboardEvent): void;
-    _closeField(): void;
+    _write(): Promise<boolean>;
+    _legacyCopy(): boolean;
     disconnected(): void;
     render(): import("@lightstart/light/html").TemplateResult;
 }, "events"> & {
@@ -43,6 +34,7 @@ declare const _default: Omit<{
         text: string;
         label: string;
         copiedLabel: string;
+        failedLabel: string;
         iconOnly: import("@lightstart/light/types").DeclaredTypeDefinition<boolean, import("@lightstart/light/types").TypeOptionsOrDefault>;
         size: import("@lightstart/light/types").DeclaredTypeDefinition<string, {
             readonly defaultValue: "sm";
@@ -50,10 +42,7 @@ declare const _default: Omit<{
         }>;
         timeout: number;
         copied: import("@lightstart/light/types").DeclaredTypeDefinition<boolean, import("@lightstart/light/types").TypeOptionsOrDefault>;
-        _manual: import("@lightstart/light/types").DeclaredTypeDefinition<boolean, {
-            readonly attribute: false;
-            readonly defaultValue: false;
-        }>;
+        failed: import("@lightstart/light/types").DeclaredTypeDefinition<boolean, import("@lightstart/light/types").TypeOptionsOrDefault>;
         _timer: import("@lightstart/light/types").DeclaredTypeDefinition<number, {
             readonly defaultValue: 0;
             readonly reactive: false;
@@ -61,6 +50,7 @@ declare const _default: Omit<{
     } | undefined;
     events?: {
         copy: import("@lightstart/light/types").DeclaredTypeDefinition<Record<string, unknown>, import("@lightstart/light/types").TypeOptionsOrDefault>;
+        error: import("@lightstart/light/types").DeclaredTypeDefinition<Record<string, unknown>, import("@lightstart/light/types").TypeOptionsOrDefault>;
     } | undefined;
     mixins?: [] | undefined;
 };

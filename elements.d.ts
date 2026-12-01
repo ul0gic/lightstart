@@ -72,6 +72,7 @@ export interface LightElements {
     "lc-list": ComponentElement<typeof import("./display/list.js").default>;
     "lc-list-item": ComponentElement<typeof import("./display/list-item.js").default>;
     "lc-list-row": ComponentElement<typeof import("./display/list-row.js").default>;
+    "lc-live-tile": ComponentElement<typeof import("./display/live-tile.js").default>;
     "lc-markdown": ComponentElement<typeof import("./display/markdown.js").default>;
     "lc-media-card": ComponentElement<typeof import("./display/media-card.js").default>;
     "lc-menu": ComponentElement<typeof import("./navigation/menu.js").default>;
@@ -129,6 +130,7 @@ export interface LightElements {
     "lc-text": ComponentElement<typeof import("./display/text.js").default>;
     "lc-textarea": ComponentElement<typeof import("./form/textarea.js").default>;
     "lc-tile": ComponentElement<typeof import("./display/tile.js").default>;
+    "lc-tile-grid": ComponentElement<typeof import("./layout/tile-grid.js").default>;
     "lc-time": ComponentElement<typeof import("./form/time.js").default>;
     "lc-timeline": ComponentElement<typeof import("./display/timeline.js").default>;
     "lc-title-bar": ComponentElement<typeof import("./app/title-bar.js").default>;
