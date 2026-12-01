@@ -21,15 +21,30 @@
   "publishConfig": {
     "access": "public"
   },
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "exports": {
     ".": {
       "types": "./index.d.ts",
       "default": "./index.js"
     },
-    "./*.ts": {
-      "types": "./*.d.ts",
-      "default": "./*.js"
-    },
     "./*": "./*"
-  }
+  },
+  "files": [
+    "LICENSE",
+    "README.md",
+    "index.d.ts",
+    "index.js",
+    "inline.d.ts",
+    "inline.js",
+    "nodes.d.ts",
+    "nodes.js",
+    "parser.d.ts",
+    "parser.js",
+    "table.d.ts",
+    "table.js",
+    "url.d.ts",
+    "url.js"
+  ]
 }
