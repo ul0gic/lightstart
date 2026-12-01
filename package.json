@@ -22,15 +22,56 @@
   "publishConfig": {
     "access": "public"
   },
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "exports": {
     ".": {
       "types": "./index.d.ts",
       "default": "./index.js"
     },
-    "./*.ts": {
-      "types": "./*.d.ts",
-      "default": "./*.js"
-    },
     "./*": "./*"
-  }
+  },
+  "files": [
+    "LICENSE",
+    "README.md",
+    "all.d.ts",
+    "all.js",
+    "css.d.ts",
+    "css.js",
+    "grammar.d.ts",
+    "grammar.js",
+    "html.d.ts",
+    "html.js",
+    "index.d.ts",
+    "index.js",
+    "javascript.d.ts",
+    "javascript.js",
+    "lang/css.d.ts",
+    "lang/css.js",
+    "lang/html.d.ts",
+    "lang/html.js",
+    "lang/javascript.d.ts",
+    "lang/javascript.js",
+    "lang/markdown.d.ts",
+    "lang/markdown.js",
+    "lang/register.d.ts",
+    "lang/register.js",
+    "lang/typescript.d.ts",
+    "lang/typescript.js",
+    "languages.d.ts",
+    "languages.js",
+    "line.d.ts",
+    "line.js",
+    "markdown.d.ts",
+    "markdown.js",
+    "registry.d.ts",
+    "registry.js",
+    "state.d.ts",
+    "state.js",
+    "stream.d.ts",
+    "stream.js",
+    "structure.d.ts",
+    "structure.js"
+  ]
 }

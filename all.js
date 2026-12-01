@@ -8,5 +8,6 @@ import "./lang/typescript.js";
 import "./lang/css.js";
 import "./lang/html.js";
 import "./lang/markdown.js";
+
 /** Kept for callers that register at start; the imports above already did. */
-export const registerLanguages = () => { };
+export const registerLanguages = ()       => {};
