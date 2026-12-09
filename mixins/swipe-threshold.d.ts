@@ -1,10 +1,11 @@
-export function withSwipeThreshold({ axis, axisProp, threshold, ratio, enabled, pointerTypes }?: {
+export function withSwipeThreshold({ axis, axisProp, threshold, ratio, enabled, pointerTypes, ignore }?: {
     axis?: "x" | "y";
     axisProp?: string;
     threshold?: number;
     ratio?: number;
     enabled?: string;
     pointerTypes?: string[];
+    ignore?: string;
 }): {
     props: {
         _swipe: Prop<SwipeStart | null>;

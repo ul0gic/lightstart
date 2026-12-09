@@ -18,6 +18,7 @@ export default defineComponent({
   style: true,
   props: {
     placeholder: "",
+    ariaLabel: T.string(),
     label: "",
     errorMessage: T.string(),
     query: "",
@@ -262,6 +263,7 @@ export default defineComponent({
           id="${this._id}-input"
           type="search"
           class="search-input"
+          aria-label=${this.ariaLabel || nothing}
           .value=${this.query}
           placeholder=${placeholder}
           autocomplete="off"

@@ -11,6 +11,7 @@ declare const _default: Omit<{
             readonly enum: readonly ["sm", "md", "lg"];
         }>;
         block: false;
+        scrollable: false;
         name: string;
         label: string;
     };
@@ -45,6 +46,7 @@ declare const _default: Omit<{
             readonly enum: readonly ["sm", "md", "lg"];
         }>;
         block: false;
+        scrollable: false;
         name: string;
         label: string;
     } | undefined;

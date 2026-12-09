@@ -501,6 +501,8 @@
     "mixins/escape-key.js",
     "mixins/form-control.d.ts",
     "mixins/form-control.js",
+    "mixins/key-tap.d.ts",
+    "mixins/key-tap.js",
     "mixins/overlay.d.ts",
     "mixins/overlay.js",
     "mixins/pointer-drag.d.ts",

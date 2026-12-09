@@ -5,6 +5,7 @@ declare const _default: Omit<{
         label: string;
         description: string;
         icon: string;
+        inline: false;
         _labelId: import("@lightstart/light/types").DeclaredTypeDefinition<string, {
             readonly reactive: false;
             readonly attribute: false;
@@ -37,6 +38,7 @@ declare const _default: Omit<{
         label: string;
         description: string;
         icon: string;
+        inline: false;
         _labelId: import("@lightstart/light/types").DeclaredTypeDefinition<string, {
             readonly reactive: false;
             readonly attribute: false;

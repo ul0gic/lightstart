@@ -3,8 +3,6 @@ import T from "@lightstart/light/types";
 import { defineComponent } from "@lightstart/light";
 import { uniqueId } from "../utils/id.js";
 
-/** @import { Prop } from "../types.js" */
-
 export default defineComponent({
   tag: "lc-setting-row",
   style: true,
@@ -12,6 +10,7 @@ export default defineComponent({
     label: "",
     description: "",
     icon: "",
+    inline: false,
     _labelId: T.string({ reactive: false, attribute: false, defaultValue: "" }),
     _descriptionId: T.string({ reactive: false, attribute: false, defaultValue: "" }),
   },
@@ -123,7 +122,8 @@ export default defineComponent({
  * rich text instead of the props. The row points the control's
  * `aria-labelledby` and `aria-describedby` at its own text, and a click on the
  * label toggles a slotted switch or checkbox and focuses anything else. On a
- * narrow container the control drops under the text.
+ * narrow container the control drops under the text, unless `inline` keeps it
+ * at the end of the line (a phone's settings, a switch or a short value).
  *
  * @slot - The control at the end of the row
  * @slot label - Rich content in place of `label`

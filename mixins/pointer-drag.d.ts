@@ -1,9 +1,10 @@
-export function withPointerDrag({ handle, enabled, capture, touchFallback, mouse }?: {
+export function withPointerDrag({ handle, enabled, capture, touchFallback, mouse, multiple }?: {
     handle?: string;
     enabled?: string;
     capture?: boolean;
     touchFallback?: boolean;
     mouse?: boolean;
+    multiple?: boolean;
 }): {
     props: {
         _drag: Prop<DragState | null>;

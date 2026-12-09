@@ -19,8 +19,12 @@ declare const _default: Omit<{
             readonly defaultValue: "primary";
             readonly enum: readonly ["primary", "secondary", "success", "warning", "error"];
         }>;
+        _ariaWatch: Prop<MutationObserver | null>;
     };
     style: boolean;
+    connected(): void;
+    updated(): void;
+    _forwardAria(): void;
     /** @param {Event} e */
     handleChange(e: Event): void;
     render(): import("@lightstart/light/html").TemplateResult;
@@ -44,8 +48,10 @@ declare const _default: Omit<{
             readonly defaultValue: "primary";
             readonly enum: readonly ["primary", "secondary", "success", "warning", "error"];
         }>;
+        _ariaWatch: Prop<MutationObserver | null>;
     } | undefined;
     events?: {} | undefined;
     mixins?: [] | undefined;
 };
 export default _default;
+import type { Prop } from "../types.js";

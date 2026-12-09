@@ -24,6 +24,7 @@ declare const _default: Omit<{
     style: boolean;
     props: {
         placeholder: string;
+        ariaLabel: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
         label: string;
         errorMessage: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
         query: string;
@@ -99,6 +100,7 @@ declare const _default: Omit<{
 }, "events"> & {
     props?: {
         placeholder: string;
+        ariaLabel: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
         label: string;
         errorMessage: import("@lightstart/light/types").DeclaredTypeDefinition<string, import("@lightstart/light/types").TypeOptionsOrDefault>;
         query: string;
