@@ -318,10 +318,11 @@ const nestedControl = (
   const error = errors[pathKey(child.name)];
   const field = { ...child, errors };
   if (!error) return renderFormControl(field, value, onChange, html);
+  const ownsError = drawsOwnError(child);
   return html`
     <div class="form-field has-error">
-      ${renderFormControl(field, value, onChange, html)}
-      <span class="form-error" role="alert">${error}</span>
+      ${renderFormControl(ownsError ? { ...field, errorMessage: error } : field, value, onChange, html)}
+      ${ownsError ? "" : html`<span class="form-error" role="alert">${error}</span>`}
     </div>
   `;
 };

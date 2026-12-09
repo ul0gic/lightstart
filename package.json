@@ -26,8 +26,8 @@
   },
   "peerDependencies": {
     "@lightstart/light": "^0.1.0",
-    "@lightstart/markdown": "^0.1.0",
-    "@lightstart/highlight": "^0.1.0"
+    "@lightstart/highlight": "^0.1.0",
+    "@lightstart/markdown": "^0.1.0"
   },
   "light": {
     "check": {
@@ -703,5 +703,13 @@
     "utils/viewport.js",
     "utils/week-hours.d.ts",
     "utils/week-hours.js"
-  ]
+  ],
+  "peerDependenciesMeta": {
+    "@lightstart/highlight": {
+      "optional": true
+    },
+    "@lightstart/markdown": {
+      "optional": true
+    }
+  }
 }
