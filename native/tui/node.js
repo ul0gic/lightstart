@@ -20,6 +20,11 @@ import { applyClasses, classStyler, markExplicit } from "./classes.js";
                                                    
                                                         
                                                                          
+                                       
+                                          
+
+/** A node's own painting into the screen, after its background and border. */
+                                                                                                                       
 
                                                          
 
@@ -191,6 +196,7 @@ export class TElement extends TNode {
   explicitProps        ;
   classProps        ;
   states        ;
+  paintSelf                  ;
 
   /**
    * @param kind box, text, span, input or fragment
@@ -212,6 +218,7 @@ export class TElement extends TNode {
     this.handlers = [];
     this.owner = null;
     this.attached = false;
+    this.paintSelf = null;
   }
 
   insertBefore(node       , ref              ) {

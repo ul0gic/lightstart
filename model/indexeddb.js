@@ -23,6 +23,8 @@ import { schemaField } from "./fields.js";
                
                            
                        
+                                                                                                                                                     
+                    
                              
                                     
                                                                              
@@ -180,6 +182,7 @@ const IndexedDBAdapter                 = {
     if (this.storePrefix) return modelName.startsWith(this.storePrefix);
     if (schema.$extension) return false;
     if (schema.$shadow === this.type) return true;
+    if (this.appStore !== undefined) return (storePreference ?? "main") === this.appStore;
     if (this.isDefaultAdapter) return !(storePreference && storePreference !== "indexeddb");
     return storePreference === "indexeddb";
   },

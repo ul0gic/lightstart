@@ -11,7 +11,7 @@ export { onChange } from "./changes.js";
 export { ValidationError } from "./validate.js";
 export { configureModel, modelRequest, newId } from "./config.js";
 export { adapterRegistered, databaseCreated, idbError, idbLog, idbWarn, modelChanged, modelError, modelWarn, } from "./events.js";
-import type { ModelApi, ModelSchema, RowOf } from "./types.js";
+import type { ModelApi, ModelSchema, Row, RowOf } from "./types.js";
 /** Brands a per-model api so a `sync:` binder can tell it from any other object. */
 export declare const MODEL_API: unique symbol;
 export declare const isModelApi: (value: unknown) => value is ModelApi;
@@ -26,5 +26,10 @@ export declare const modelApi: (name: string, schemaOf: () => ModelSchema | unde
  * request `configureModel` set.
  *
  *     export default defineModel("todos", { title: T.string({ required: true }) });
+ *
+ * A schema written as `ModelSchema` (as scriptc needs a model it compiles)
+ * names its row instead: `defineModel<Todo>("todos", schema)`, with
+ * `type Todo = Row & { title: string }`; the type argument is types only.
  */
 export declare function defineModel<S extends ModelSchema>(name: string, schema: S): ModelApi<RowOf<S>, ModelSchema>;
+export declare function defineModel<R extends Row>(name: string, schema: ModelSchema): ModelApi<R, ModelSchema>;

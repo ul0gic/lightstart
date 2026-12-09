@@ -2,6 +2,10 @@ import { Style } from "./style.js";
 import type { ViewCore } from "../../view/core.js";
 import type { EventBinding } from "../../html/parts.js";
 import type { MeasureCache, ScrollState, TextLayout } from "./layout.js";
+import type { Clip } from "./paint.js";
+import type { Screen } from "./screen.js";
+/** A node's own painting into the screen, after its background and border. */
+export type PaintSelf = (screen: Screen, clip: Clip, x: number, y: number, w: number, h: number, style: Style) => void;
 export type PropValue = string | number | boolean | null;
 export declare class TNode {
     parent: TElement | null;
@@ -66,6 +70,7 @@ export declare class TElement extends TNode {
     explicitProps: number;
     classProps: number;
     states: number;
+    paintSelf: PaintSelf | null;
     /**
      * @param kind box, text, span, input or fragment
      * @param tag the tag the template wrote
